@@ -1,0 +1,40 @@
+name: review
+
+# Reusable workflow: called by the AppliedAnalysis repository's CI job "review".
+# The caller repository is checked out at the workspace root, so `git diff` sees the PR.
+
+on:
+  workflow_call:
+    inputs:
+      target-dir:
+        description: Directory holding the Lean sources to check
+        type: string
+        required: false
+        default: AppliedAnalysis
+    secrets:
+      none:
+        required: false
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout caller repository (the code under review)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Checkout guard scripts
+        uses: actions/checkout@v5
+        with:
+          repository: 2443978582-rgb/AppliedAnalysisReview
+          path: .applied-analysis-review
+
+      - name: Source guard
+        run: bash .applied-analysis-review/scripts/source-guard.sh "${{ inputs.target-dir }}"
+
+      - name: PR size guard
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE: origin/${{ github.base_ref }}
+        run: bash .applied-analysis-review/scripts/pr-size-guard.sh
