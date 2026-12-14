@@ -32,11 +32,11 @@ AppliedAnalysisReview/
 
 ## Local usage
 
-From the root of the `AppliedAnalysis-Code` repository, with the scripts vendored into `scripts/`:
+From the root of the `AppliedAnalysis-Code` repository, with this repository checked out next to it:
 
 ```bash
-bash scripts/source-guard.sh AppliedAnalysis
-bash scripts/pr-size-guard.sh        # uses PR_BASE, default origin/main
+bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis
+bash ../AppliedAnalysisReview/scripts/pr-size-guard.sh   # uses PR_BASE, default origin/main
 ```
 
 ## Used from CI
