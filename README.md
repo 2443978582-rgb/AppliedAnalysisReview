@@ -28,7 +28,7 @@ MathWorldReview/
 | Guard | Checks | Fails when |
 |-------|--------|-----------|
 | `source-guard.sh` | `sorry` / `admit` / `native_decide` / `unsafe` / `extern` / `set_option`; new `axiom` / `constant` / `opaque`; imports of `Lean.*` / `Lake.*`; per-file length | any hit, or a `.lean` file exceeds 1000 lines |
-| `pr-size-guard.sh` | added lines ≤ 2000, changed files ≤ 50, new files ≤ 1000 lines, and every changed path is inside the AI-writable area | any limit exceeded, or a change outside `MathWorld/**` and `MathWorld.lean` |
+| `pr-size-guard.sh` | added lines ≤ 2000, changed files ≤ 50, new files ≤ 1000 lines, and every changed path is inside the AI-writable area | any limit exceeded, or a change outside `AppliedAnalysis/**` and `AppliedAnalysis.lean` |
 
 ## Local usage
 
@@ -47,7 +47,7 @@ bash ../MathWorldReview/scripts/pr-size-guard.sh   # uses PR_BASE, default origi
   review:
     uses: 2443978582-rgb/MathWorldReview/.github/workflows/review.yml@main
     with:
-      target-dir: MathWorld
+      target-dir: AppliedAnalysis
 ```
 
 The reusable workflow checks out the caller repository first (so `git diff` sees the PR), then this repository into `.mathworld-review/`, and runs the guards from there.

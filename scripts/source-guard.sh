@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Source guard: checks for forbidden constructs, axioms, metaprogramming imports, and file size.
-# Usage: bash scripts/source-guard.sh [target directory, default MathWorld]
+# Usage: bash scripts/source-guard.sh [target directory, default AppliedAnalysis]
 set -euo pipefail
 
-TARGET_DIR="${1:-MathWorld}"
+TARGET_DIR="${1:-AppliedAnalysis}"
 FAIL=0
 
 if [ ! -d "$TARGET_DIR" ]; then
