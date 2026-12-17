@@ -32,8 +32,8 @@ echo "== out-of-scope changes =="
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   case "$f" in
-    AppliedAnalysis/*) ;;
-    AppliedAnalysis.lean) ;;
+    MathWorld/*) ;;
+    MathWorld.lean) ;;
     *)
       echo "❌ AI must not modify: $f"
       FAIL=1
