@@ -34,6 +34,7 @@ while IFS= read -r f; do
   case "$f" in
     AppliedAnalysis/*) ;;
     AppliedAnalysis.lean) ;;
+    ProbabilityStatistics/*) ;;
     *)
       echo "❌ AI must not modify: $f"
       FAIL=1

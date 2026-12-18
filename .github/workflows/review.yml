@@ -7,10 +7,10 @@ on:
   workflow_call:
     inputs:
       target-dir:
-        description: Directory holding the Lean sources to check
+        description: Space-separated directories holding the Lean sources to check (every one must exist)
         type: string
         required: false
-        default: MathWorld
+        default: AppliedAnalysis
     secrets:
       none:
         required: false
@@ -31,7 +31,7 @@ jobs:
           path: .mathworld-review
 
       - name: Source guard
-        run: bash .mathworld-review/scripts/source-guard.sh "${{ inputs.target-dir }}"
+        run: echo "${{ inputs.target-dir }}" | xargs bash .mathworld-review/scripts/source-guard.sh
 
       - name: PR size guard
         if: github.event_name == 'pull_request'
